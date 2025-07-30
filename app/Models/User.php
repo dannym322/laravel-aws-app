@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $id
  * @property string $name
  * @property string $email_address
+ * @property bool $is_admin
  */
 class User extends Model
 {
@@ -22,8 +23,17 @@ class User extends Model
         'email_address',
     ];
 
+    protected $casts = [
+        'is_admin' => 'bool',
+    ];
+
     public function tickets(): HasMany
     {
         return $this->hasMany(Ticket::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->is_admin;
     }
 }
