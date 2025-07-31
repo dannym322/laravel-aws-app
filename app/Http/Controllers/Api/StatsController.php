@@ -18,7 +18,7 @@ class StatsController extends Controller
             ->latest('updated_at')
             ->first();
 
-        return [
+        return response()->json([
             'total_tickets' => Ticket::withTrashed()->count(),
             'total_open' => Ticket::where('status', false)->count(),
             'most_tickets' => [
@@ -30,6 +30,6 @@ class StatsController extends Controller
                 'id' => $mostRecentTicket->id,
                 'last_updated' => $mostRecentTicket->updated_at->format('Y-m-d H:i:s'),
             ],
-        ];
+        ]);
     }
 }

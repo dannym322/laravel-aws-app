@@ -1,24 +1,15 @@
-import '../css/app.css';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
 
-import { createInertiaApp } from '@inertiajs/react';
-import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
-import { createRoot } from 'react-dom/client';
-import { initializeTheme } from './hooks/use-appearance';
+function App() {
+    return (
+        <div className="p-6 max-w-xl mx-auto bg-white rounded shadow">
+            <h1 className="text-2xl font-bold text-indigo-700 mb-4">Hello from React + Vite + Tailwind!</h1>
+            <p>This is your app.tsx entry point.</p>
+        </div>
+    );
+}
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
-
-createInertiaApp({
-    title: (title) => title ? `${title} - ${appName}` : appName,
-    resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
-    setup({ el, App, props }) {
-        const root = createRoot(el);
-
-        root.render(<App {...props} />);
-    },
-    progress: {
-        color: '#4B5563',
-    },
-});
-
-// This will set light / dark mode on load...
-initializeTheme();
+// Mount React app to an element with id="app" in your blade file
+const root = ReactDOM.createRoot(document.getElementById('app') as HTMLElement);
+root.render(<App />);

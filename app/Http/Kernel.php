@@ -16,4 +16,10 @@ class Kernel extends HttpKernel
     protected $routeMiddleware = [
         'admin_user' => \App\Http\Middleware\CheckAdminUser::class
     ];
+
+    protected $middlewareGroups = [
+        'api' => [
+            \App\Http\Middleware\CorsMiddleware::class,
+        ],
+    ];
 }

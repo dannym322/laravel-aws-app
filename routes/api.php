@@ -30,7 +30,9 @@ Route::get('/users/{email_address}/tickets', function ($emailAddress) {
         return response()->json(['message' => 'User not found'], 404);
     }
 
-    return TicketResource::collection($user->tickets);
+    return TicketResource::collection(
+        $user->tickets()->paginate(10)
+    );
 })->name('api.users.tickets');
 
 Route::get('/stats', [\App\Http\Controllers\Api\StatsController::class, 'index'])

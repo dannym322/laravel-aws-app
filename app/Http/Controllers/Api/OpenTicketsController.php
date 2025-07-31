@@ -31,6 +31,6 @@ class OpenTicketsController extends Controller
             );
         }
 
-        return TicketResource::collection($query->get());
+        return TicketResource::collection($query->paginate(10));
     }
 }
