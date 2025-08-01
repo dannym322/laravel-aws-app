@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>{{ $user->name }}'s Tickets</title>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    @vite(['resources/css/app.css', 'resources/js/app.tsx'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen p-6 font-sans">
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TicketListController;
 use App\Http\Resources\TicketResource;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -37,3 +38,5 @@ Route::get('/users/{email_address}/tickets', function ($emailAddress) {
 
 Route::get('/stats', [\App\Http\Controllers\Api\StatsController::class, 'index'])
     ->name('api.stats');
+
+Route::get('/all_tickets', [TicketListController::class, 'apiIndex']);

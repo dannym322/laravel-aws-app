@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Events\TicketCreated;
 use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Console\Command;
@@ -44,9 +45,15 @@ class GenerateTicketsCommand extends Command
         // create a dummy user for now, just so the ticket is stored against an actual user
         $user = User::factory()->create();
 
-        Ticket::factory()->count($count)->create([
+        $tickets = Ticket::factory()->count($count)->create([
             'user_id' => $user->id
         ]);
+
+        if ($tickets->isNotEmpty()) {
+            foreach ($tickets as $ticket) {
+                broadcast(new TicketCreated($ticket));
+            }
+        }
 
         Log::info('Ticket generation complete');
 
