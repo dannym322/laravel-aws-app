@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Console;
-;
+
 use App\Console\Commands\GenerateTicketsCommand;
 use App\Console\Commands\ProcessTicketsCommand;
+use App\Console\Commands\SendTicketRemindersCommand;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -23,6 +24,10 @@ class Kernel extends ConsoleKernel
 
         $schedule->command(ProcessTicketsCommand::class)
             ->everyFiveMinutes()
+            ->sendOutputTo(storage_path('logs/process_tickets.log'));
+
+        $schedule->command(SendTicketRemindersCommand::class)
+            ->dailyAt('08:00')
             ->sendOutputTo(storage_path('logs/process_tickets.log'));
     }
 
