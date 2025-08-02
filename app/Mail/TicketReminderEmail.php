@@ -16,15 +16,15 @@ class TicketReminderEmail extends Mailable
 
     public User $user;
 
-    public Collection $tickets;
+    public Collection $userTickets;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(User $user, Collection $tickets)
+    public function __construct(User $user, Collection $userTickets)
     {
         $this->user = $user;
-        $this->tickets = $tickets;
+        $this->userTickets = $userTickets;
     }
 
     /**
@@ -32,7 +32,7 @@ class TicketReminderEmail extends Mailable
      */
     public function envelope(): Envelope
     {
-        $ticketCount = $this->tickets->count();
+        $ticketCount = $this->userTickets->count();
         $subject = $ticketCount === 1
             ? 'Reminder: You have 1 open ticket'
             : "Reminder: You have {$ticketCount} open tickets";
@@ -51,7 +51,7 @@ class TicketReminderEmail extends Mailable
             view: 'emails.ticket_reminder',
             with: [
                 'user' => $this->user,
-                'tickets' => $this->tickets,
+                'tickets' => $this->userTickets,
             ]
         );
     }

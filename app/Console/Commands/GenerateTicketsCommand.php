@@ -46,11 +46,12 @@ class GenerateTicketsCommand extends Command
             'user_id' => $user->id,
         ]);
 
-        if ($tickets->isNotEmpty()) {
-            foreach ($tickets as $ticket) {
-                broadcast(new TicketCreated($ticket));
-            }
-        }
+        // real time update setup
+        //        if ($tickets->isNotEmpty()) {
+        //            foreach ($tickets as $ticket) {
+        //                broadcast(new TicketCreated($ticket));
+        //            }
+        //        }
 
         Log::info('Ticket generation complete');
 
