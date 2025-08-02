@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import TicketList from './components/TicketList';
+import UserTicketSearch from './components/UserTicketSearch';
 
 import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
@@ -19,8 +20,14 @@ window.Echo = new Echo({
     cluster: 'mt1' // Add this line - can be any value for local servers
 });
 
-const container = document.getElementById('ticket-list-root');
-if (container) {
-    const root = createRoot(container);
+const ticketListContainer = document.getElementById('ticket-list-root');
+if (ticketListContainer) {
+    const root = createRoot(ticketListContainer);
     root.render(React.createElement(TicketList));
+}
+
+const userTicketSearchContainer = document.getElementById('user-ticket-search-root');
+if (userTicketSearchContainer) {
+    const root = createRoot(userTicketSearchContainer);
+    root.render(React.createElement(UserTicketSearch));
 }

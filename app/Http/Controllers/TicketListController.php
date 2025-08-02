@@ -14,6 +14,6 @@ class TicketListController extends Controller
 
     public function index()
     {
-        return view('tickets.app');
+        return view('tickets.ticket_list');
     }
 }
