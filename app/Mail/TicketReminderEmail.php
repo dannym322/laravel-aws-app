@@ -15,6 +15,7 @@ class TicketReminderEmail extends Mailable
     use Queueable, SerializesModels;
 
     public User $user;
+
     public Collection $tickets;
 
     /**

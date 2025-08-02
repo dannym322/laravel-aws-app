@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\OpenTicketsPageController;
 use App\Http\Controllers\ClosedTicketsPageController;
+use App\Http\Controllers\OpenTicketsPageController;
 use App\Http\Controllers\StatsPageController;
 use App\Http\Controllers\TicketListController;
 use App\Http\Controllers\UserTicketSearchController;

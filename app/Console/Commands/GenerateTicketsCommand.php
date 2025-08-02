@@ -11,19 +11,16 @@ use Illuminate\Support\Facades\Log;
 class GenerateTicketsCommand extends Command
 {
     /**
-     *
      * @var string
      */
     protected $signature = 'tickets:generate {--count=}';
 
     /**
-     *
      * @var string
      */
     protected $description = 'Generates a Ticket every minute';
 
     /**
-     *
      * @return void
      */
     public function __construct()
@@ -46,7 +43,7 @@ class GenerateTicketsCommand extends Command
         $user = User::factory()->create();
 
         $tickets = Ticket::factory()->count($count)->create([
-            'user_id' => $user->id
+            'user_id' => $user->id,
         ]);
 
         if ($tickets->isNotEmpty()) {

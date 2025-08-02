@@ -11,10 +11,10 @@ class Kernel extends HttpKernel
      *
      * These middleware may be assigned to groups or used individually.
      *
-     * @var array
+     * @var array<string, string>
      */
     protected $routeMiddleware = [
-        'admin_user' => \App\Http\Middleware\CheckAdminUser::class
+        'admin_user' => \App\Http\Middleware\CheckAdminUser::class,
     ];
 
     protected $middlewareGroups = [

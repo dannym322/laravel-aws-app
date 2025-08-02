@@ -12,7 +12,7 @@ class UserTicketsPageController extends Controller
         $user = '';
         $email = $request->email;
 
-        if (!empty($email)) {
+        if (! empty($email)) {
             $user = User::where('email_address', $email)
                 ->first();
         }

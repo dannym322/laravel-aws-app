@@ -9,6 +9,7 @@ class TicketListController extends Controller
     public function apiIndex()
     {
         $tickets = Ticket::orderBy('created_at', 'desc')->get();
+
         return response()->json($tickets);
     }
 

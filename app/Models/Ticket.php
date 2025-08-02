@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $content
  * @property int $user_id
  * @property bool $status
+ * @property User $user
  */
 class Ticket extends Model
 {

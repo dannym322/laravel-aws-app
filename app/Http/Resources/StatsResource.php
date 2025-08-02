@@ -2,18 +2,17 @@
 
 namespace App\Http\Resources;
 
+use App\Models\User;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- *
- * @property int    $id
+ * @property int $id
  * @property string $subject
  * @property string $content
- * @property int    $user_id
- * @property bool   $status
- *
+ * @property int $user_id
+ * @property bool $status
+ * @property User $user
  */
-
 class StatsResource extends JsonResource
 {
     /**
@@ -30,7 +29,7 @@ class StatsResource extends JsonResource
             'content' => $this->content,
             'created_by_name' => $this->user->name,
             'created_by_email' => $this->user->email_address,
-            'status' => !$this->status ? 'Open' : 'Closed',
+            'status' => ! $this->status ? 'Open' : 'Closed',
         ];
     }
 }

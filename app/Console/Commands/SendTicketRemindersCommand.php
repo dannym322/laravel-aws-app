@@ -44,10 +44,10 @@ class SendTicketRemindersCommand extends Command
             try {
                 Mail::to($user->email_address)->send(new TicketReminderEmail($user, $userTickets));
 
-                Log::info('Email sent to ' . $user->email_address);
+                Log::info('Email sent to '.$user->email_address);
 
             } catch (\Exception $e) {
-                Log::error('Failed to send email to ' . $user->email_address . ': ' . $e->getMessage());
+                Log::error('Failed to send email to '.$user->email_address.': '.$e->getMessage());
             }
         }
 

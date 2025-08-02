@@ -20,7 +20,7 @@ class ClosedTicketsController extends Controller
 
         if ($request->has('email_address')) {
             $query->whereHas('user', function ($q) use ($request) {
-                $q->where('email_address', 'like', '%' . $request->input('email_address') . '%');
+                $q->where('email_address', 'like', '%'.$request->input('email_address').'%');
             });
         }
 
